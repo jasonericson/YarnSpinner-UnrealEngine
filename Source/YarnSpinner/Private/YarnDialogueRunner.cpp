@@ -1126,7 +1126,7 @@ void UYarnDialogueRunner::RegisterBuiltInFunctions()
 		float Value = Params[0].ConvertToNumber();
 		// Uses "G" format with 7 significant digits.
 		// Outputs integers without a decimal point; uses scientific notation for very large/small values.
-		return FYarnValue(FString::Printf(TEXT("%.7G"), Value));
+		return FYarnValue(FString::Printf(TEXT("%.7g"), Value).ToUpper());
 	}, 1);
 
 	// format(formatString, argument) - formats a value using the format string
@@ -1214,7 +1214,7 @@ void UYarnDialogueRunner::RegisterBuiltInFunctions()
 					Formatted = FString::Printf(TEXT("%.*e"), Precision >= 0 ? Precision : 6, NumValue);
 					break;
 				case TEXT('G'): // General format - shortest representation
-					Formatted = FString::Printf(TEXT("%.*G"), Precision >= 0 ? Precision : 7, NumValue);
+					Formatted = FString::Printf(TEXT("%.*g"), Precision >= 0 ? Precision : 7, NumValue).ToUpper();
 					break;
 				case TEXT('X'): // Hexadecimal
 				{
@@ -1259,10 +1259,10 @@ void UYarnDialogueRunner::RegisterBuiltInFunctions()
 					break;
 				}
 				case TEXT('R'): // Round-trip - preserve full float precision
-					Formatted = FString::Printf(TEXT("%.9G"), NumValue);
+					Formatted = FString::Printf(TEXT("%.9g"), NumValue).ToUpper();
 					break;
 				default: // Unknown specifier - use general format
-					Formatted = FString::Printf(TEXT("%.7G"), NumValue);
+					Formatted = FString::Printf(TEXT("%.7g"), NumValue).ToUpper();
 					break;
 				}
 
