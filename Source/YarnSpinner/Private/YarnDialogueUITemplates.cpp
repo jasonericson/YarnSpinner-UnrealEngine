@@ -461,52 +461,22 @@ AYarnSimpleDialogueDemo::AYarnSimpleDialogueDemo()
 {
     // Ticking isn't needed for this actor but doesn't hurt
     PrimaryActorTick.bCanEverTick = true;
+    
+    DialogueRunner = CreateDefaultSubobject<UYarnDialogueRunner>("DialogueRunner");
+    DialoguePresenter = CreateDefaultSubobject<UYarnWidgetPresenter>("DialoguePresenter");
+    DialogueRunner->DialoguePresenters.Add(DialoguePresenter);
 }
 
 void AYarnSimpleDialogueDemo::BeginPlay()
 {
     Super::BeginPlay();
-
-    SetupDialogueRunner();
-    SetupUI();
+    
+    DialogueRunner->SetYarnProject(YarnProject);
+    DialoguePresenter->WidgetClass = CustomWidgetClass;
 
     if (bAutoStart && YarnProject)
     {
         StartDialogue();
-    }
-}
-
-void AYarnSimpleDialogueDemo::SetupDialogueRunner()
-{
-    DialogueRunner = NewObject<UYarnDialogueRunner>(this);
-    DialogueRunner->RegisterComponent();
-    DialogueRunner->YarnProject = YarnProject;
-
-    // This demo hooks up events directly rather than using the presenter
-    // system. In a real game you'd use the proper presenter components.
-}
-
-void AYarnSimpleDialogueDemo::SetupUI()
-{
-    APlayerController* PC = GetWorld()->GetFirstPlayerController();
-    if (!PC)
-    {
-        return;
-    }
-
-    if (CustomWidgetClass)
-    {
-        DialogueWidget = CreateWidget<UYarnSimpleDialogueWidget>(PC, CustomWidgetClass);
-    }
-    else
-    {
-        DialogueWidget = CreateWidget<UYarnSimpleDialogueWidget>(PC, UYarnSimpleDialogueWidget::StaticClass());
-    }
-
-    if (DialogueWidget)
-    {
-        DialogueWidget->AddToViewport();
-        DialogueWidget->OnOptionSelected.AddDynamic(this, &AYarnSimpleDialogueDemo::OnOptionSelected);
     }
 }
 
@@ -515,49 +485,6 @@ void AYarnSimpleDialogueDemo::StartDialogue()
     if (DialogueRunner && YarnProject)
     {
         DialogueRunner->StartDialogue(StartNode);
-    }
-}
-
-void AYarnSimpleDialogueDemo::OnLineReceived(const FYarnLocalizedLine& Line)
-{
-    if (DialogueWidget)
-    {
-        // Extract character name from "Character: text" format
-        FString CharacterName;
-        FString Text = Line.Text.ToString();
-
-        int32 ColonIndex;
-        if (Text.FindChar(TEXT(':'), ColonIndex) && ColonIndex < 30)
-        {
-            CharacterName = Text.Left(ColonIndex).TrimStartAndEnd();
-            Text = Text.Mid(ColonIndex + 1).TrimStart();
-        }
-
-        DialogueWidget->ShowLine(CharacterName, Text);
-    }
-}
-
-void AYarnSimpleDialogueDemo::OnOptionsReceived(const FYarnOptionSet& Options)
-{
-    if (DialogueWidget)
-    {
-        DialogueWidget->ShowOptions(Options.Options);
-    }
-}
-
-void AYarnSimpleDialogueDemo::OnDialogueComplete()
-{
-    if (DialogueWidget)
-    {
-        DialogueWidget->RemoveFromParent();
-    }
-}
-
-void AYarnSimpleDialogueDemo::OnOptionSelected(int32 OptionIndex)
-{
-    if (DialogueRunner)
-    {
-        DialogueRunner->SelectOption(OptionIndex);
     }
 }
 

@@ -26,6 +26,7 @@
 #include "Components/ActorComponent.h"
 #include "YarnSpinnerCore.h"
 #include "YarnDialoguePresenter.h"
+#include "YarnWidgetPresenter.h"
 #include "YarnDialogueUITemplates.generated.h"
 
 // Forward declarations
@@ -459,25 +460,9 @@ public:
 protected:
     UPROPERTY()
     UYarnDialogueRunner* DialogueRunner;
-
+    
     UPROPERTY()
-    UYarnSimpleDialogueWidget* DialogueWidget;
-
-    void SetupDialogueRunner();
-    void SetupUI();
-
-    // Dialogue event handlers
-    UFUNCTION()
-    void OnLineReceived(const FYarnLocalizedLine& Line);
-
-    UFUNCTION()
-    void OnOptionsReceived(const FYarnOptionSet& Options);
-
-    UFUNCTION()
-    void OnDialogueComplete();
-
-    UFUNCTION()
-    void OnOptionSelected(int32 OptionIndex);
+    UYarnWidgetPresenter* DialoguePresenter;
 };
 
 /**
