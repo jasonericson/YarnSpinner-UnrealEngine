@@ -138,64 +138,15 @@ bool FAssetTypeActions_YarnSourceFile::HasActions(const TArray<UObject*>& InObje
 	return true;
 }
 
-void FAssetTypeActions_YarnSourceFile::GetActions(const TArray<UObject*>& InObjects, FToolMenuSection& Section)
-{
-	TArray<TWeakObjectPtr<UYarnSourceFile>> SourceFiles;
-	for (UObject* Object : InObjects)
-	{
-		if (UYarnSourceFile* SourceFile = Cast<UYarnSourceFile>(Object))
-		{
-			SourceFiles.Add(SourceFile);
-		}
-	}
-
-	// add reimport action
-	FToolMenuEntry& Entry = Section.AddEntry(FToolMenuEntry::InitMenuEntry(
-		"ReimportYarnSourceFile",
-		LOCTEXT("ReimportYarnSourceFile", "Reimport"),
-		LOCTEXT("ReimportYarnSourceFileTooltip", "Reimport the Yarn source file."),
-		FSlateIcon(),
-		FUIAction(
-			FExecuteAction::CreateLambda([SourceFiles]()
-			{
-				for (TWeakObjectPtr<UYarnSourceFile> SourceFilePtr : SourceFiles)
-				{
-					if (UYarnSourceFile* SourceFile = SourceFilePtr.Get())
-					{
-#if WITH_EDITORONLY_DATA
-						if (SourceFile->AssetImportData)
-						{
-							UYarnSourceFileFactory* Factory = NewObject<UYarnSourceFileFactory>();
-							Factory->Reimport(SourceFile);
-						}
-#endif
-					}
-				}
-			}),
-			FCanExecuteAction::CreateLambda([SourceFiles]()
-			{
-				for (TWeakObjectPtr<UYarnSourceFile> SourceFilePtr : SourceFiles)
-				{
-					if (UYarnSourceFile* SourceFile = SourceFilePtr.Get())
-					{
-#if WITH_EDITORONLY_DATA
-						if (SourceFile->AssetImportData && SourceFile->AssetImportData->GetFirstFilename().Len() > 0)
-						{
-							return true;
-						}
-#endif
-					}
-				}
-				return false;
-			})
-		)
-	));
-}
-
 void FAssetTypeActions_YarnSourceFile::OpenAssetEditor(const TArray<UObject*>& InObjects, TSharedPtr<IToolkitHost> EditWithinLevelEditor)
 {
 	// open the default property editor which shows the source text
 	FAssetTypeActions_Base::OpenAssetEditor(InObjects, EditWithinLevelEditor);
+}
+
+bool FAssetTypeActions_YarnSourceFile::IsImportedAsset() const
+{
+	return true;
 }
 
 #undef LOCTEXT_NAMESPACE
