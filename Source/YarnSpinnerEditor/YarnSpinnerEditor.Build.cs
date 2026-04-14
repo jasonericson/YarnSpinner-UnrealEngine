@@ -49,6 +49,7 @@ public class YarnSpinnerEditor : ModuleRules
 				"Slate",
 				"SlateCore",
 				"UnrealEd",
+				"AssetDefinition",
 				"AssetTools",
 				"EditorFramework",
 				"Projects",

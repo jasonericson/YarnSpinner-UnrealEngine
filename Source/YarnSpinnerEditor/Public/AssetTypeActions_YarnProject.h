@@ -42,22 +42,3 @@ public:
 	virtual void OpenAssetEditor(const TArray<UObject*>& InObjects, TSharedPtr<class IToolkitHost> EditWithinLevelEditor) override;
 	// End of FAssetTypeActions_Base interface
 };
-
-/**
- * Asset type actions for UYarnSourceFile.
- *
- * Defines how Yarn Source File assets appear and behave in the editor.
- */
-class YARNSPINNEREDITOR_API FAssetTypeActions_YarnSourceFile : public FAssetTypeActions_Base
-{
-public:
-	// FAssetTypeActions_Base interface
-	virtual FText GetName() const override;
-	virtual FColor GetTypeColor() const override;
-	virtual UClass* GetSupportedClass() const override;
-	virtual uint32 GetCategories() override;
-	virtual bool HasActions(const TArray<UObject*>& InObjects) const override;
-	virtual void OpenAssetEditor(const TArray<UObject*>& InObjects, TSharedPtr<class IToolkitHost> EditWithinLevelEditor) override;
-	virtual bool IsImportedAsset() const override;
-	// End of FAssetTypeActions_Base interface
-};

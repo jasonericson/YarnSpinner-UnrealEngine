@@ -108,45 +108,4 @@ void FAssetTypeActions_YarnProject::OpenAssetEditor(const TArray<UObject*>& InOb
 	FAssetTypeActions_Base::OpenAssetEditor(InObjects, EditWithinLevelEditor);
 }
 
-//
-// FAssetTypeActions_YarnSourceFile
-//
-
-FText FAssetTypeActions_YarnSourceFile::GetName() const
-{
-	return LOCTEXT("YarnSourceFileName", "Yarn Source File");
-}
-
-FColor FAssetTypeActions_YarnSourceFile::GetTypeColor() const
-{
-	// a lighter purple for source files
-	return FColor(180, 100, 255);
-}
-
-UClass* FAssetTypeActions_YarnSourceFile::GetSupportedClass() const
-{
-	return UYarnSourceFile::StaticClass();
-}
-
-uint32 FAssetTypeActions_YarnSourceFile::GetCategories()
-{
-	return EAssetTypeCategories::Misc;
-}
-
-bool FAssetTypeActions_YarnSourceFile::HasActions(const TArray<UObject*>& InObjects) const
-{
-	return true;
-}
-
-void FAssetTypeActions_YarnSourceFile::OpenAssetEditor(const TArray<UObject*>& InObjects, TSharedPtr<IToolkitHost> EditWithinLevelEditor)
-{
-	// open the default property editor which shows the source text
-	FAssetTypeActions_Base::OpenAssetEditor(InObjects, EditWithinLevelEditor);
-}
-
-bool FAssetTypeActions_YarnSourceFile::IsImportedAsset() const
-{
-	return true;
-}
-
 #undef LOCTEXT_NAMESPACE

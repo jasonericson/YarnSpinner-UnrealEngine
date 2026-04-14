@@ -64,11 +64,6 @@ void FYarnSpinnerEditorModule::RegisterAssetTypes()
 	TSharedPtr<IAssetTypeActions> YarnProjectActions = MakeShareable(new FAssetTypeActions_YarnProject());
 	AssetTools.RegisterAssetTypeActions(YarnProjectActions.ToSharedRef());
 	RegisteredAssetTypeActions.Add(YarnProjectActions);
-
-	// Register yarn source file asset type
-	TSharedPtr<IAssetTypeActions> YarnSourceFileActions = MakeShareable(new FAssetTypeActions_YarnSourceFile());
-	AssetTools.RegisterAssetTypeActions(YarnSourceFileActions.ToSharedRef());
-	RegisteredAssetTypeActions.Add(YarnSourceFileActions);
 }
 
 void FYarnSpinnerEditorModule::UnregisterAssetTypes()
