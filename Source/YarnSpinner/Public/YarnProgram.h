@@ -512,5 +512,6 @@ public:
 	virtual void PostInitProperties() override;
 #if WITH_EDITORONLY_DATA
 	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
+	virtual void GetAssetRegistryTags(FAssetRegistryTagsContext Context) const override;
 #endif
 };

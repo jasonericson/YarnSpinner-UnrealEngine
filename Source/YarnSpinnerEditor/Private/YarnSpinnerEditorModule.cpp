@@ -17,9 +17,6 @@
 
 #include "YarnSpinnerEditorModule.h"
 #include "YarnSpinnerModule.h"
-#include "AssetTypeActions_YarnProject.h"
-#include "AssetToolsModule.h"
-#include "IAssetTools.h"
 #include "Styling/SlateStyleRegistry.h"
 #include "Styling/SlateStyle.h"
 #include "Interfaces/IPluginManager.h"
@@ -34,7 +31,6 @@
 
 void FYarnSpinnerEditorModule::StartupModule()
 {
-	RegisterAssetTypes();
 	RegisterStyleSet();
 	SetupSourceFileWatchers();
 }
@@ -42,7 +38,6 @@ void FYarnSpinnerEditorModule::StartupModule()
 void FYarnSpinnerEditorModule::ShutdownModule()
 {
 	TeardownSourceFileWatchers();
-	UnregisterAssetTypes();
 	UnregisterStyleSet();
 }
 
@@ -54,32 +49,6 @@ FYarnSpinnerEditorModule& FYarnSpinnerEditorModule::Get()
 bool FYarnSpinnerEditorModule::IsAvailable()
 {
 	return FModuleManager::Get().IsModuleLoaded("YarnSpinnerEditor");
-}
-
-void FYarnSpinnerEditorModule::RegisterAssetTypes()
-{
-	IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>("AssetTools").Get();
-
-	// Register yarn project asset type
-	TSharedPtr<IAssetTypeActions> YarnProjectActions = MakeShareable(new FAssetTypeActions_YarnProject());
-	AssetTools.RegisterAssetTypeActions(YarnProjectActions.ToSharedRef());
-	RegisteredAssetTypeActions.Add(YarnProjectActions);
-}
-
-void FYarnSpinnerEditorModule::UnregisterAssetTypes()
-{
-	if (FModuleManager::Get().IsModuleLoaded("AssetTools"))
-	{
-		IAssetTools& AssetTools = FModuleManager::GetModuleChecked<FAssetToolsModule>("AssetTools").Get();
-		for (TSharedPtr<IAssetTypeActions>& Action : RegisteredAssetTypeActions)
-		{
-			if (Action.IsValid())
-			{
-				AssetTools.UnregisterAssetTypeActions(Action.ToSharedRef());
-			}
-		}
-	}
-	RegisteredAssetTypeActions.Empty();
 }
 
 void FYarnSpinnerEditorModule::RegisterStyleSet()

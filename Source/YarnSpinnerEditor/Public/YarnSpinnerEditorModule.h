@@ -52,12 +52,6 @@ public:
 	static bool IsAvailable();
 
 private:
-	/** Registers custom asset types with the engine */
-	void RegisterAssetTypes();
-
-	/** Unregisters custom asset types */
-	void UnregisterAssetTypes();
-
 	/** Registers the Slate style set for icons */
 	void RegisterStyleSet();
 

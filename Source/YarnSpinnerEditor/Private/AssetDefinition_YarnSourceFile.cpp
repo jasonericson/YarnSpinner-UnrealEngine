@@ -1,9 +1,8 @@
 #include "AssetDefinition_YarnSourceFile.h"
 
-#include "AssetTypeActions_YarnProject.h"
 #include "YarnSourceFile.h"
 
-#define LOCTEXT_NAMESPACE "AssetTypeActions_YarnProject"
+#define LOCTEXT_NAMESPACE "AssetDefinition_YarnSourceFile"
 
 FText UAssetDefinition_YarnSourceFile::GetAssetDisplayName() const
 {
@@ -31,3 +30,5 @@ bool UAssetDefinition_YarnSourceFile::CanImport() const
 {
 	return true;
 }
+
+#undef LOCTEXT_NAMESPACE
